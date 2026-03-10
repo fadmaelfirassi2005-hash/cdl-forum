@@ -1,11 +1,11 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ page import="model.User" %>
-
 <%
 User user = (User) session.getAttribute("user");
 if(user == null){ response.sendRedirect("login.jsp"); return; }
 String img = user.getImage();
 if(img == null || img.isEmpty()) img = "default.png";
+String imgSrc = img.startsWith("http") ? img : request.getContextPath() + "/images/" + img;
 %>
 <!DOCTYPE html>
 <html>
@@ -15,7 +15,6 @@ if(img == null || img.isEmpty()) img = "default.png";
 </head>
 <body>
 <div class="dashboard">
-
   <div class="sidebar">
     <div class="logo">CDL Forum</div>
     <ul>
@@ -31,13 +30,12 @@ if(img == null || img.isEmpty()) img = "default.png";
       </select>
     </div>
   </div>
-
   <div class="main">
     <div class="profile-card">
       <h1 data-i18n="prof.title">Edit Profile</h1>
       <form action="<%=request.getContextPath()%>/updateProfile" method="post" enctype="multipart/form-data">
         <div class="profile-image">
-          <img id="preview" src="<%=<%=(img.startsWith("http") ? img : request.getContextPath() + "/images/" + img)%>" class="avatar-big"
+          <img id="preview" src="<%=imgSrc%>" class="avatar-big"
                onerror="this.src='https://ui-avatars.com/api/?name=<%=user.getName()%>&background=1a56db&color=fff'">
           <input type="file" name="profileImage" accept="image/*" onchange="previewImg(this)">
         </div>
@@ -51,10 +49,8 @@ if(img == null || img.isEmpty()) img = "default.png";
       </form>
     </div>
   </div>
-
 </div>
 <footer class="footer">© 2026 CDL Forum — Computer Development Learning | EST</footer>
-
 <script>
 function previewImg(input){if(input.files&&input.files[0]){const r=new FileReader();r.onload=e=>document.getElementById('preview').src=e.target.result;r.readAsDataURL(input.files[0]);}}
 const i18n={
